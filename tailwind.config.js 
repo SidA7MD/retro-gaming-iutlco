@@ -1,0 +1,18 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'neon-green': '#0f0',
+        'neon-cyan': '#0ff',
+        'neon-magenta': '#f0f',
+        'neon-yellow': '#ff0',
+      },
+      fontFamily: {
+        retro: ['"Press Start 2P"', 'cursive'],
+      },
+    },
+  },
+  plugins: [],
+};

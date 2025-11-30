@@ -1,0 +1,613 @@
+==================== FONTS ==================== .retro-font {
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fall {
+  from {
+    transform: translateY(-100vh);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  33% {
+    transform: translate(-3px, 3px);
+  }
+  66% {
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes loading {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-glitch {
+  animation: glitch 0.3s infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* ==================== LAYOUT ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==================== PARTICLES ==================== */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: #0ff;
+  width: 3px;
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0.5;
+  box-shadow: 0 0 10px currentColor;
+  animation: fall linear infinite;
+}
+
+/* ==================== SCANLINES ==================== */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.3) 2px,
+    rgba(0, 0, 0, 0.3) 4px
+  );
+  animation: scan 8s linear infinite;
+  opacity: 0.1;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #000;
+  border-bottom: 4px solid #0f0;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+  padding: 15px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  color: #0f0;
+  font-size: 20px;
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.score-display {
+  color: #ff0;
+  font-size: 14px;
+}
+
+.lives-container {
+  display: flex;
+  gap: 5px;
+}
+
+.heart {
+  width: 24px;
+  height: 24px;
+  color: #f00;
+  fill: #f00;
+}
+
+.heart.empty {
+  color: #333;
+  fill: none;
+}
+
+.combo {
+  color: #f0f;
+  font-size: 12px;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* ==================== SECTIONS ==================== */
+section {
+  position: relative;
+  z-index: 10;
+  padding: 80px 0;
+}
+
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 120px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #0ff;
+  background: #000;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  margin-bottom: 30px;
+  color: #0ff;
+  font-size: 14px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 8vw, 5rem);
+  color: #0f0;
+  text-shadow: 0 0 30px rgba(0, 255, 0, 0.7);
+  line-height: 1.3;
+  margin-bottom: 30px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #0ff;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.hero-prompt {
+  color: #f0f;
+  font-size: 14px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ==================== BUTTONS ==================== */
+.retro-button {
+  padding: 15px 30px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #000;
+  background: #0f0;
+  border: 4px solid #000;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.retro-button:hover {
+  transform: scale(1.1) translateY(-3px);
+  background: #0ff;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+}
+
+.retro-button:active {
+  transform: scale(0.95);
+}
+
+.retro-button.secondary {
+  background: #0ff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.retro-button.danger {
+  background: #f00;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+/* ==================== SECTION TITLES ==================== */
+.section-title {
+  font-size: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+  margin-bottom: 60px;
+  text-shadow: 0 0 20px currentColor;
+}
+
+.section-title.green {
+  color: #0f0;
+}
+
+.section-title.cyan {
+  color: #0ff;
+}
+
+.section-title.yellow {
+  color: #ff0;
+}
+
+.section-title.magenta {
+  color: #f0f;
+}
+
+/* ==================== CARDS ==================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.neon-card {
+  background: #000;
+  border: 4px solid;
+  padding: 30px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.neon-card.green {
+  border-color: #0f0;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+}
+
+.neon-card.cyan {
+  border-color: #0ff;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.neon-card.magenta {
+  border-color: #f0f;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+.neon-card.yellow {
+  border-color: #ff0;
+  box-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+}
+
+.neon-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px currentColor;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* ==================== TECH STACK ==================== */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tech-item {
+  padding: 30px;
+  background: #000;
+  border: 2px solid;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.tech-item:hover {
+  transform: scale(1.1);
+}
+
+.tech-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+}
+
+.tech-name {
+  font-size: 12px;
+}
+
+/* ==================== GAME SECTION ==================== */
+.game-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.game-score {
+  color: #0f0;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.game-canvas {
+  border: 4px solid #0ff;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+  cursor: crosshair;
+  image-rendering: pixelated;
+  margin-bottom: 20px;
+}
+
+.game-instructions {
+  color: #0ff;
+  font-size: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ==================== ACHIEVEMENT POPUP ==================== */
+.achievement-popup {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 50;
+  animation: slideIn 0.5s ease-out;
+  max-width: 350px;
+}
+
+.achievement-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #000;
+  border: 4px solid #ff0;
+  box-shadow: 0 0 30px rgba(255, 255, 0, 0.5);
+}
+
+.achievement-icon {
+  width: 32px;
+  height: 32px;
+  color: #ff0;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.achievement-title {
+  color: #ff0;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.achievement-text {
+  color: #fff;
+  font-size: 12px;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  border-top: 4px solid #0f0;
+  background: #000;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-icon {
+  width: 32px;
+  height: 32px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.footer-icon:hover {
+  transform: scale(1.2);
+}
+
+.footer-title {
+  color: #0f0;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.footer-subtitle {
+  color: #0ff;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.footer-prompt {
+  color: #ff0;
+  font-size: 14px;
+  animation: pulse 2s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+.footer-easter {
+  color: #666;
+  font-size: 10px;
+}
+
+/* ==================== LOADING SCREEN ==================== */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-title {
+  font-size: 60px;
+  color: #0f0;
+  text-shadow: 0 0 30px rgba(0, 255, 0, 0.7);
+  margin-bottom: 40px;
+}
+
+.loading-bar {
+  width: 300px;
+  height: 30px;
+  border: 4px solid #0f0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.loading-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #0f0;
+  animation: loading 2s ease-in-out;
+}
+
+.loading-text {
+  color: #0ff;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .retro-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cards-grid,
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-popup {
+    right: 10px;
+    left: 10px;
+  }
+}
